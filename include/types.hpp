@@ -1,7 +1,13 @@
 #pragma once
 
 #include <bit>
+#include <cstddef>
 #include <cstdint>
+#include <type_traits>
+
+constexpr int MAX_PLY = 128;
+constexpr int MAX_MOVES = 218;
+constexpr int MAX_GAME_PLY = 1024;
 
 using Bitboard = std::uint64_t;
 
@@ -34,4 +40,10 @@ constexpr int popcount(Bitboard bb) noexcept {
 
 constexpr int lsb(Bitboard bb) noexcept {
     return bb ? std::countr_zero(bb) : -1;
+}
+
+template <typename Enum>
+    requires std::is_enum_v<Enum>
+constexpr std::size_t to_index(Enum value) noexcept {
+    return static_cast<std::size_t>(value);
 }
