@@ -1,5 +1,6 @@
 CXX      := g++
 CXXFLAGS := -std=c++20 -O3 -march=native -Wall -Wextra -Iinclude -MMD -MP
+TEST_FLAGS := -std=c++20 -Wall -Wextra -Wpedantic -g -Iinclude
 
 TARGET   := engine
 SRCS     := $(wildcard src/*.cpp)
@@ -16,8 +17,15 @@ $(TARGET): $(OBJS)
 run: $(TARGET)
 	./$(TARGET)
 
+test:
+	@mkdir -p build
+	$(CXX) $(TEST_FLAGS) tests/test_position.cpp src/position.cpp -o build/test_position
+	./build/test_position
+
 clean:
 	rm -f $(OBJS) $(OBJS:.o=.d) $(TARGET)
+	rm -rf build
 
-.PHONY: all run clean
+.PHONY: all run test clean
+
 -include $(OBJS:.o=.d)
