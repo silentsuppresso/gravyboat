@@ -6,13 +6,13 @@
 #include <string_view>
 
 struct StateInfo {
-    Bitboard zobristKey;
-    Bitboard checkers;
-    std::array<Bitboard, to_index(Color::Count)> pinned;
-    PieceType capturedPiece;
-    uint8_t castlingRights;
-    Square eqSquare;
-    uint8_t halfMoveClock;
+    Bitboard zobristKey{};
+    Bitboard checkers{};
+    std::array<Bitboard, to_index(Color::Count)> pinned{};
+    Piece capturedPiece = Piece::None;
+    uint8_t castlingRights{};
+    Square eqSquare = NoSquare;
+    uint8_t halfMoveClock{};
 };
 
 struct Position {
