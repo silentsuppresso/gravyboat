@@ -56,7 +56,6 @@ void Position::set_fen(std::string_view fen) {
     ply = 0;
     st = &history[ply];
     *st = StateInfo{};
-    st->eqSquare = NoSquare;
 
     std::istringstream iss{std::string(fen)};
     std::string board_part, side_part, castling_part, ep_part;
@@ -98,7 +97,6 @@ void Position::set_fen(std::string_view fen) {
         sideToMove = (side_part == "b") ? Color::Black : Color::White;
     }
 
-    st->castlingRights = 0;
     if (iss >> castling_part && castling_part != "-") {
         for (char c : castling_part) {
             switch (c) {

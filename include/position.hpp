@@ -23,14 +23,14 @@ struct Position {
     Position(const Position &) = delete;
     Position &operator=(const Position &) = delete;
 
-    std::array<Bitboard, to_index(PieceType::Count)> pieces;
-    std::array<Bitboard, to_index(Color::Count)> colors;
-    std::array<Piece, to_index(SquareCount)> mailbox;
-    Color sideToMove;
-    int ply;
+    std::array<Bitboard, to_index(PieceType::Count)> pieces{};
+    std::array<Bitboard, to_index(Color::Count)> colors{};
+    std::array<Piece, to_index(SquareCount)> mailbox{};
+    Color sideToMove = Color::White;
+    int ply{};
 
-    std::array<StateInfo, MAX_PLY> history;
-    StateInfo *st;
+    std::array<StateInfo, MAX_PLY> history{};
+    StateInfo *st = nullptr;
 
     void set_fen(std::string_view fen);
     void make_move(Move m);
