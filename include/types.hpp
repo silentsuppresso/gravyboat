@@ -5,9 +5,9 @@
 #include <cstdint>
 #include <type_traits>
 
-constexpr int MAX_PLY = 128;
-constexpr int MAX_MOVES = 218;
-constexpr int MAX_GAME_PLY = 1024;
+constexpr std::size_t MAX_PLY = 128;
+constexpr std::size_t MAX_MOVES = 218;
+constexpr std::size_t MAX_GAME_PLY = 1024;
 
 using Bitboard = std::uint64_t;
 
