@@ -21,7 +21,7 @@ constexpr PieceType char_to_piece_type(char c) noexcept {
     case 'k':
         return PieceType::King;
     default:
-        return PieceType::Count;
+        return PieceType::None;
     }
 }
 

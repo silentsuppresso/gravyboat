@@ -14,26 +14,19 @@ using Bitboard = std::uint64_t;
 
 enum class Color : std::uint8_t { White = 0, Black = 1, Count = 2 };
 
-enum class PieceType : std::uint8_t { Pawn = 0, Knight = 1, Bishop = 2, Rook = 3, Queen = 4, King = 5, Count = 6 };
+enum class PieceType : std::uint8_t { None = 0, Pawn, Knight, Bishop, Rook, Queen, King, Count = 7 };
 
 enum class Piece : std::uint8_t {
-    None,
-    WhitePawn,
-    WhiteKnight,
-    WhiteBishop,
-    WhiteRook,
-    WhiteQueen,
-    WhiteKing,
-    BlackPawn,
-    BlackKnight,
-    BlackBishop,
-    BlackRook,
-    BlackQueen,
-    BlackKing,
-    Count
+    None = 0,
+    // clang-format off
+    WhitePawn = 1, WhiteKnight, WhiteBishop, WhiteRook, WhiteQueen, WhiteKing,
+    BlackPawn = 9, BlackKnight, BlackBishop, BlackRook, BlackQueen, BlackKing,
+    // clang-format on
+    Count = 16
 };
 
 enum Square : int {
+    NoSquare = -1,
     // clang-format off
     A1, B1, C1, D1, E1, F1, G1, H1,
     A2, B2, C2, D2, E2, F2, G2, H2,
@@ -44,8 +37,7 @@ enum Square : int {
     A7, B7, C7, D7, E7, F7, G7, H7,
     A8, B8, C8, D8, E8, F8, G8, H8,
     // clang-format on
-    SquareCount = 64,
-    NoSquare = -1
+    SquareCount = 64
 };
 
 [[nodiscard]] constexpr Square make_square(int file, int rank) noexcept {
@@ -72,30 +64,22 @@ template <typename Enum>
 }
 
 [[nodiscard]] constexpr Piece make_piece(Color c, PieceType pt) noexcept {
-    if (c == Color::Count || pt == PieceType::Count) {
+    if (c == Color::Count || pt == PieceType::None || pt == PieceType::Count) {
         return Piece::None;
     }
-
-    const auto base = (c == Color::White) ? to_index(Piece::WhitePawn) : to_index(Piece::BlackPawn);
-
-    return static_cast<Piece>(base + to_index(pt));
+    return static_cast<Piece>((to_index(c) << 3) | to_index(pt));
 }
 
 [[nodiscard]] constexpr PieceType type_of(Piece pc) noexcept {
     if (pc == Piece::None || pc == Piece::Count) {
-        return PieceType::Count;
+        return PieceType::None;
     }
-
-    const auto idx = to_index(pc);
-    const auto base = (idx <= to_index(Piece::WhiteKing)) ? to_index(Piece::WhitePawn) : to_index(Piece::BlackPawn);
-
-    return static_cast<PieceType>(idx - base);
+    return static_cast<PieceType>(to_index(pc) & 7);
 }
 
 [[nodiscard]] constexpr Color color_of(Piece pc) noexcept {
     if (pc == Piece::None || pc == Piece::Count) {
         return Color::Count;
     }
-
-    return (to_index(pc) <= to_index(Piece::WhiteKing)) ? Color::White : Color::Black;
+    return static_cast<Color>(to_index(pc) >> 3);
 }
