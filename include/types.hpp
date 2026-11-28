@@ -48,30 +48,30 @@ enum Square : int {
     NoSquare = -1
 };
 
-constexpr Square make_square(int file, int rank) noexcept {
+[[nodiscard]] constexpr Square make_square(int file, int rank) noexcept {
     assert(file >= 0 && file < 8 && rank >= 0 && rank < 8);
     return static_cast<Square>(rank * 8 + file);
 }
 
-constexpr Bitboard square_bb(Square sq) noexcept {
+[[nodiscard]] constexpr Bitboard square_bb(Square sq) noexcept {
     return (sq >= 0 && sq < SquareCount) ? (Bitboard{1} << sq) : Bitboard{0};
 }
 
-constexpr int popcount(Bitboard bb) noexcept {
-    return static_cast<int>(std::popcount(bb));
+[[nodiscard]] constexpr int popcount(Bitboard bb) noexcept {
+    return std::popcount(bb);
 }
 
-constexpr int lsb(Bitboard bb) noexcept {
+[[nodiscard]] constexpr int lsb(Bitboard bb) noexcept {
     return bb ? std::countr_zero(bb) : -1;
 }
 
 template <typename Enum>
     requires std::is_enum_v<Enum>
-constexpr std::size_t to_index(Enum value) noexcept {
+[[nodiscard]] constexpr std::size_t to_index(Enum value) noexcept {
     return static_cast<std::size_t>(value);
 }
 
-constexpr Piece make_piece(Color c, PieceType pt) {
+[[nodiscard]] constexpr Piece make_piece(Color c, PieceType pt) noexcept {
     if (c == Color::Count || pt == PieceType::Count) {
         return Piece::None;
     }
@@ -81,7 +81,7 @@ constexpr Piece make_piece(Color c, PieceType pt) {
     return static_cast<Piece>(base + to_index(pt));
 }
 
-constexpr PieceType type_of(Piece pc) {
+[[nodiscard]] constexpr PieceType type_of(Piece pc) noexcept {
     if (pc == Piece::None || pc == Piece::Count) {
         return PieceType::Count;
     }
@@ -92,7 +92,7 @@ constexpr PieceType type_of(Piece pc) {
     return static_cast<PieceType>(idx - base);
 }
 
-constexpr Color color_of(Piece pc) {
+[[nodiscard]] constexpr Color color_of(Piece pc) noexcept {
     if (pc == Piece::None || pc == Piece::Count) {
         return Color::Count;
     }
