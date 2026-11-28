@@ -1,5 +1,5 @@
 CXX      := g++
-CXXFLAGS := -std=c++20 -O3 -march=native -Wall -Wextra -Iinclude
+CXXFLAGS := -std=c++20 -O3 -march=native -Wall -Wextra -Iinclude -MMD -MP
 
 TARGET   := engine
 SRCS     := $(wildcard src/*.cpp)
@@ -17,6 +17,7 @@ run: $(TARGET)
 	./$(TARGET)
 
 clean:
-	rm -f $(OBJS) $(TARGET)
+	rm -f $(OBJS) $(OBJS:.o=.d) $(TARGET)
 
 .PHONY: all run clean
+-include $(OBJS:.o=.d)
