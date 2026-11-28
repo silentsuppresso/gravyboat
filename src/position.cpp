@@ -43,14 +43,8 @@ constexpr Square parse_square(std::string_view token) noexcept {
 } // namespace
 
 void Position::set_fen(std::string_view fen) {
-    for (auto &bb : pieces) {
-        bb = 0;
-    }
-
-    for (auto &bb : colors) {
-        bb = 0;
-    }
-
+    pieces.fill(0);
+    colors.fill(0);
     mailbox.fill(Piece::None);
 
     ply = 0;
