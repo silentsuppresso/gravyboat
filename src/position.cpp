@@ -85,7 +85,7 @@ void Position::set_fen(std::string_view fen) {
             continue;
         }
         const PieceType pt = char_to_piece_type(ch);
-        if (pt != PieceType::Count && rank >= 0 && rank < 8 && file >= 0 && file < 8) {
+        if (pt != PieceType::None && rank >= 0 && rank < 8 && file >= 0 && file < 8) {
             const Color c = std::isupper(static_cast<unsigned char>(ch)) ? Color::White : Color::Black;
             const Square sq = make_square(file, rank);
             place_piece(c, pt, sq);
