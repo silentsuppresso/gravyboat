@@ -2,10 +2,21 @@ BasedOnStyle: LLVM
 IndentWidth: 4
 TabWidth: 4
 UseTab: Never
-ColumnLimit: 120
+ColumnLimit: 110
+
+DerivePointerAlignment: false
+PointerAlignment: Left
+
 BinPackArguments: true
 BinPackParameters: BinPack
 AllowShortEnumsOnASingleLine: true
 AllowShortBlocksOnASingleLine: Empty
 AllowShortFunctionsOnASingleLine: None
+AllowShortIfStatementsOnASingleLine: Never
+InsertBraces: true
 AlignAfterOpenBracket: DontAlign
+
+SortIncludes:
+  Enabled: true
+  SortCaseSensitive: false
+NamespaceIndentation: None
