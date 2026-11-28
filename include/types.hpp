@@ -1,6 +1,7 @@
 #pragma once
 
 #include <bit>
+#include <cassert>
 #include <cstddef>
 #include <cstdint>
 #include <type_traits>
@@ -14,6 +15,23 @@ using Bitboard = std::uint64_t;
 enum class Color : std::uint8_t { White = 0, Black = 1, Count = 2 };
 
 enum class PieceType : std::uint8_t { Pawn = 0, Knight = 1, Bishop = 2, Rook = 3, Queen = 4, King = 5, Count = 6 };
+
+enum class Piece : std::uint8_t {
+    None,
+    WhitePawn,
+    WhiteKnight,
+    WhiteBishop,
+    WhiteRook,
+    WhiteQueen,
+    WhiteKing,
+    BlackPawn,
+    BlackKnight,
+    BlackBishop,
+    BlackRook,
+    BlackQueen,
+    BlackKing,
+    Count
+};
 
 enum Square : int {
     // clang-format off
@@ -30,7 +48,12 @@ enum Square : int {
     NoSquare = -1
 };
 
-constexpr Bitboard square_bb(int sq) noexcept {
+constexpr Square make_square(int file, int rank) noexcept {
+    assert(file >= 0 && file < 8 && rank >= 0 && rank < 8);
+    return static_cast<Square>(rank * 8 + file);
+}
+
+constexpr Bitboard square_bb(Square sq) noexcept {
     return (sq >= 0 && sq < SquareCount) ? (Bitboard{1} << sq) : Bitboard{0};
 }
 
@@ -46,4 +69,33 @@ template <typename Enum>
     requires std::is_enum_v<Enum>
 constexpr std::size_t to_index(Enum value) noexcept {
     return static_cast<std::size_t>(value);
+}
+
+constexpr Piece make_piece(Color c, PieceType pt) {
+    if (c == Color::Count || pt == PieceType::Count) {
+        return Piece::None;
+    }
+
+    const auto base = (c == Color::White) ? to_index(Piece::WhitePawn) : to_index(Piece::BlackPawn);
+
+    return static_cast<Piece>(base + to_index(pt));
+}
+
+constexpr PieceType type_of(Piece pc) {
+    if (pc == Piece::None || pc == Piece::Count) {
+        return PieceType::Count;
+    }
+
+    const auto idx = to_index(pc);
+    const auto base = (idx <= to_index(Piece::WhiteKing)) ? to_index(Piece::WhitePawn) : to_index(Piece::BlackPawn);
+
+    return static_cast<PieceType>(idx - base);
+}
+
+constexpr Color color_of(Piece pc) {
+    if (pc == Piece::None || pc == Piece::Count) {
+        return Color::Count;
+    }
+
+    return (to_index(pc) <= to_index(Piece::WhiteKing)) ? Color::White : Color::Black;
 }

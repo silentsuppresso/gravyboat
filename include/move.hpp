@@ -6,8 +6,8 @@
 enum class MoveType : std::uint8_t { Normal = 0, DoublePush, EnPassant, Castling, Promotion };
 
 struct Move {
-    int from = NoSquare;
-    int to = NoSquare;
+    Square from = NoSquare;
+    Square to = NoSquare;
     MoveType type = MoveType::Normal;
     PieceType promotion = PieceType::Queen;
 

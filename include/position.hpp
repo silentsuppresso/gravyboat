@@ -16,9 +16,16 @@ struct StateInfo {
 };
 
 struct Position {
+    // brings back the default ctor as declaring the copy ctor removes
+    Position() = default;
+
+    // no copy or move because a copys st would point into the original history
+    Position(const Position &) = delete;
+    Position &operator=(const Position &) = delete;
+
     std::array<Bitboard, to_index(PieceType::Count)> pieces;
     std::array<Bitboard, to_index(Color::Count)> colors;
-    std::array<PieceType, to_index(SquareCount)> mailbox;
+    std::array<Piece, to_index(SquareCount)> mailbox;
     Color sideToMove;
     int ply;
 
