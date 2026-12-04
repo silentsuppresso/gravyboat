@@ -1,13 +1,14 @@
 #include "../include/position.hpp"
 #include <cassert>
-#include <cctype>
+#include <exception>
 #include <sstream>
 #include <string>
+#include <string_view>
 
 namespace {
 
 constexpr PieceType char_to_piece_type(char c) noexcept {
-    switch (std::tolower(static_cast<unsigned char>(c))) {
+    switch (to_lower_ascii(c)) {
     case 'p':
         return PieceType::Pawn;
     case 'n':
@@ -69,6 +70,7 @@ void Position::set_fen(std::string_view fen) {
     int file = 0;
     for (char ch : board_part) {
         if (ch == '/') {
+            assert(file == 8);
             --rank;
             file = 0;
             continue;
@@ -79,7 +81,7 @@ void Position::set_fen(std::string_view fen) {
         }
         const PieceType pt = char_to_piece_type(ch);
         if (pt != PieceType::None && rank >= 0 && rank < 8 && file >= 0 && file < 8) {
-            const Color c = std::isupper(static_cast<unsigned char>(ch)) ? Color::White : Color::Black;
+            const Color c = is_uppercase_ascii(ch) ? Color::White : Color::Black;
             const Square sq = make_square(file, rank);
             place_piece(c, pt, sq);
             ++file;
@@ -118,6 +120,10 @@ void Position::set_fen(std::string_view fen) {
 
     std::string halfmove_part;
     if (iss >> halfmove_part) {
-        st->halfMoveClock = static_cast<uint8_t>(std::stoi(halfmove_part));
+        try {
+            st->halfMoveClock = static_cast<uint8_t>(std::stoi(halfmove_part));
+        } catch (const std::exception&) {
+            st->halfMoveClock = 0;
+        }
     }
 }
