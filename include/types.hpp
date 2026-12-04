@@ -53,8 +53,8 @@ enum Square : int {
     return std::popcount(bb);
 }
 
-[[nodiscard]] constexpr int lsb(Bitboard bb) noexcept {
-    return bb ? std::countr_zero(bb) : -1;
+[[nodiscard]] constexpr Square lsb(Bitboard bb) noexcept {
+    return bb ? static_cast<Square>(std::countr_zero(bb)) : static_cast<Square>(-1);
 }
 
 template <typename Enum>
