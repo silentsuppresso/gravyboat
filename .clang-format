@@ -18,5 +18,4 @@ AlignAfterOpenBracket: DontAlign
 
 SortIncludes:
   Enabled: true
-  SortCaseSensitive: false
 NamespaceIndentation: None
