@@ -20,7 +20,9 @@ run: $(TARGET)
 test:
 	@mkdir -p build
 	$(CXX) $(TEST_FLAGS) tests/test_position.cpp src/position.cpp -o build/test_position
+	$(CXX) $(TEST_FLAGS) tests/test_attacks.cpp -o build/test_attacks
 	./build/test_position
+	./build/test_attacks
 
 clean:
 	rm -f $(OBJS) $(OBJS:.o=.d) $(TARGET)
