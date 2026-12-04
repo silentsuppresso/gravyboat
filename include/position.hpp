@@ -20,8 +20,8 @@ struct Position {
     Position() = default;
 
     // no copy or move because a copys st would point into the original history
-    Position(const Position &) = delete;
-    Position &operator=(const Position &) = delete;
+    Position(const Position&) = delete;
+    Position& operator=(const Position&) = delete;
 
     std::array<Bitboard, to_index(PieceType::Count)> pieces{};
     std::array<Bitboard, to_index(Color::Count)> colors{};
@@ -30,7 +30,7 @@ struct Position {
     int ply{};
 
     std::array<StateInfo, MAX_PLY> history{};
-    StateInfo *st = nullptr;
+    StateInfo* st = nullptr;
 
     void set_fen(std::string_view fen);
     void make_move(Move m);
@@ -39,3 +39,15 @@ struct Position {
         return st->checkers != 0;
     }
 };
+
+inline constexpr bool is_lowercase_ascii(char c) noexcept {
+    return c >= 'a' && c <= 'z';
+}
+
+inline constexpr bool is_uppercase_ascii(char c) noexcept {
+    return c >= 'A' && c <= 'Z';
+}
+
+inline constexpr char to_lower_ascii(char c) noexcept {
+    return is_uppercase_ascii(c) ? static_cast<char>(c - 'A' + 'a') : c;
+}
